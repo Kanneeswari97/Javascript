@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            border-radius: 10px;
+        }
+        img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Student Search</h2>
+
+    <input type="text" id="studentName" placeholder="Enter student name">
+    <button onclick="showDetails()">Search</button>
+
+    <div class="box" id="result" style="display:none; margin-top:20px;">
+        <img id="stuImg"><br><br>
+        <b>Name:</b> <span id="name"></span><br>
+        <b>Grade:</b> <span id="grade"></span><br>
+        <b>Phone:</b> <span id="phone"></span>
+    </div>
+
+    <p id="error" style="color:red;"></p>
+
+<script>
+    // STEP 1: Students data
+    const students = {
+        ravi: {
+            name: "Ravi",
+            grade: "A",
+            phone: "9876543210",
+            image: "https://via.placeholder.com/150"
+        },
+        anu: {
+            name: "Anu",
+            grade: "B",
+            phone: "9123456780",
+            image: "https://via.placeholder.com/150/ff69b4"
+        },
+        kumar: {
+            name: "Kumar",
+            grade: "A+",
+            phone: "9000012345",
+            image: "https://via.placeholder.com/150/87ceeb"
+        }
+    };
+
+    // STEP 2: Function
+    function showDetails() {
+        const input = document.getElementById("studentName").value.toLowerCase();
+        const resultBox = document.getElementById("result");
+        const error = document.getElementById("error");
+
+        if (students[input]) {
+            document.getElementById("name").innerText = students[input].name;
+            document.getElementById("grade").innerText = students[input].grade;
+            document.getElementById("phone").innerText = students[input].phone;
+            document.getElementById("stuImg").src = students[input].image;
+
+            resultBox.style.display = "block";
+            error.innerText = "";
+        } else {
+            resultBox.style.display = "none";
+            error.innerText = "Student not found ❌";
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Async Await Example</title>
+</head>
+<body>
+
+  <h2>Async / Await Demo</h2>
+
+  <button onclick="getData()">Click Me</button>
+  <p id="output"></p>
+
+  <script>
+    // async function
+    async function getData() {
+      document.getElementById("output").innerText = "Loading...";
+
+      // wait pannum 2 seconds
+      let result = await fetchData();
+
+      document.getElementById("output").innerText = result;
+    }
+
+    // Promise function
+    function fetchData() {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          resolve("Data Loaded Successfully ✅");
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>

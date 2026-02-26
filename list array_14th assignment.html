@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Array with List</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        button {
+            padding: 6px 10px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>JavaScript Array List Example</h2>
+
+<ul id="itemList"></ul>
+
+<button onclick="addItem()">Add Item</button>
+<button onclick="removeItem()">Remove Item</button>
+
+<script>
+    // Create Array
+    let fruits = ["Apple", "Banana", "Orange"];
+
+    // Display Array as List
+    function displayList() {
+        let list = "";
+        for (let i = 0; i < fruits.length; i++) {
+            list += "<li>" + fruits[i] + "</li>";
+        }
+        document.getElementById("itemList").innerHTML = list;
+    }
+
+    // Add Item
+    function addItem() {
+        let newItem = prompt("Enter a fruit name:");
+        if (newItem != "") {
+            fruits.push(newItem);
+            displayList();
+        }
+    }
+ // Remove Item
+    function removeItem() {
+        fruits.pop();
+        displayList();
+    }
+  // Initial display
+    displayList();
+</script>
+
+</body>
+</html>

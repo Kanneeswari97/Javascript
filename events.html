@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>More JavaScript Events</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        .box {
+            width: 250px;
+            height: 120px;
+            background-color: lightgreen;
+            text-align: center;
+            line-height: 120px;
+            margin: 10px 0;
+        }
+        input, select {
+            padding: 8px;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body onload="pageLoaded()">
+
+<h2>JavaScript Events Example</h2>
+
+<!-- Mouse Click Events -->
+<button onclick="clickEvent()">Click</button>
+<button ondblclick="doubleClick()">Double Click</button>
+<button oncontextmenu="rightClick()">Right Click</button>
+<p id="clickMsg"></p>
+
+<!-- Mouse Down & Up -->
+<div class="box" onmousedown="mouseDown()" onmouseup="mouseUp()">
+    Mouse Down / Up
+</div>
+
+<!-- Mouse Move -->
+<div class="box" onmousemove="mouseMove()">
+    Move Mouse Here
+</div>
+<p id="moveMsg"></p>
+
+<!-- Keyboard Events -->
+<input type="text" placeholder="Key Down / Press"
+       onkeydown="keyDown()"
+       onkeypress="keyPress()">
+<p id="keyMsg"></p>
+
+<!-- Focus & Blur -->
+<input type="text" placeholder="Focus & Blur"
+       onfocus="focusEvent()"
+       onblur="blurEvent()">
+<p id="focusMsg"></p>
+
+<!-- Change Event -->
+<select onchange="changeEvent()">
+    <option>Select Course</option>
+    <option>HTML</option>
+    <option>CSS</option>
+    <option>JavaScript</option>
+</select>
+<p id="changeMsg"></p>
+
+<!-- Resize Event -->
+<p id="resizeMsg"></p>
+
+<script>
+    function pageLoaded() {
+        alert("Page Loaded Successfully!");
+    }
+
+    function clickEvent() {
+        document.getElementById("clickMsg").innerHTML = "Button Clicked";
+    }
+
+    function doubleClick() {
+        document.getElementById("clickMsg").innerHTML = "Double Click Event";
+    }
+
+    function rightClick() {
+        document.getElementById("clickMsg").innerHTML = "Right Click Event";
+        return false;
+    }
+
+    function mouseDown() {
+        event.target.innerHTML = "Mouse Down";
+    }
+
+    function mouseUp() {
+        event.target.innerHTML = "Mouse Up";
+    }
+
+    function mouseMove() {
+        document.getElementById("moveMsg").innerHTML = "Mouse Moving...";
+    }
+
+    function keyDown() {
+        document.getElementById("keyMsg").innerHTML = "Key Down Event";
+    }
+
+    function keyPress() {
+        document.getElementById("keyMsg").innerHTML = "Key Press Event";
+    }
+
+    function focusEvent() {
+        document.getElementById("focusMsg").innerHTML = "Input Focused";
+    }
+
+    function blurEvent() {
+        document.getElementById("focusMsg").innerHTML = "Input Lost Focus";
+    }
+
+    function changeEvent() {
+        document.getElementById("changeMsg").innerHTML = "Option Changed";
+    }
+
+    window.onresize = function() {
+        document.getElementById("resizeMsg").innerHTML =
+            "Window Resized: " + window.innerWidth + "px";
+    }
+</script>
+
+</body>
+</html>

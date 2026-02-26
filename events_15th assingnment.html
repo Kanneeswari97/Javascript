@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Events Example</title>
+    <style>
+       
+        button {
+            padding: 10px 15px;
+            margin: 10px 0;
+        }
+        #box {
+            width: 200px;
+            height: 100px;
+            background-color: lightblue;
+            text-align: center;
+            line-height: 100px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>JavaScript Events Demo</h2>
+
+    <!-- Click Event -->
+    <button onclick="showMessage()">Click Me</button>
+    <p id="clickResult"></p>
+
+    <!-- Mouse Events -->
+    <div id="box" onmouseover="mouseOver()" onmouseout="mouseOut()">
+        Hover Me
+    </div>
+
+    <!-- Keyboard Event -->
+    <br>
+    <input type="text" placeholder="Type something" onkeyup="keyEvent()" id="textInput">
+    <p id="keyResult"></p>
+
+    <!-- Form Submit Event -->
+    <form onsubmit="return submitForm()">
+        <br>
+        <input type="text" placeholder="Enter name" id="name">
+        <input type="submit" value="Submit">
+    </form>
+
+    <p id="formResult"></p>
+
+    <script>
+        function showMessage() {
+            document.getElementById("clickResult").innerHTML =
+                "Button was clicked!";
+        }
+
+        function mouseOver() {
+            document.getElementById("box").style.backgroundColor = "orange";
+            document.getElementById("box").innerHTML = "Mouse Over";
+        }
+
+        function mouseOut() {
+            document.getElementById("box").style.backgroundColor = "lightblue";
+            document.getElementById("box").innerHTML = "Hover Me";
+        }
+
+        function keyEvent() {
+            let text = document.getElementById("textInput").value;
+            document.getElementById("keyResult").innerHTML =
+                "You typed: " + text;
+        }
+
+        function submitForm() {
+            let name = document.getElementById("name").value;
+            document.getElementById("formResult").innerHTML =
+                "Form submitted! Hello " + name;
+            return false; // prevent page refresh
+        }
+    </script>
+
+</body>
+</html>

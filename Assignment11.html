@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM elements</title>
+    <style>
+        
+        #box {
+            width: 200px;
+            height: 100px;
+            background-color: lightblue;
+            text-align: center;
+            line-height: 100px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2 id="heading">Hai Welcome to the JS code</h2>
+
+    <p id="text">This is javascript.</p>
+
+    <button onclick="changeContent()">Click Me</button>
+
+    <div id="box">Hello</div>
+
+    <script>
+        function changeContent() {
+            
+            document.getElementById("heading").innerHTML = "Hai am IQRAA!";
+            document.getElementById("text").innerHTML = "I am learning.";
+            document.getElementById("box").style.backgroundColor = "orange";
+            document.getElementById("box").innerHTML = "Updated!";
+        }
+    </script>
+
+</body>
+</html>

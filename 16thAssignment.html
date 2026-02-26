@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <section>
+        <form id="form_val">
+            <div>
+                <label>First Name</label>
+                <input type="text" name="first_name" id="first_name" required/>
+           </div><br>
+          
+             <div>
+                <label>email</label>
+                <input type="email" name="email" id="email" required />
+            </div><br>
+
+             <div>
+                <label>Mobile Number</label>
+                <input type="number"  name="mobile_number" id="mobile_number" required />
+            
+            </div><br>
+        
+            <div>
+            
+                <input type="submit" name="submit" />
+            </div><br>
+        
+        
+        </form>
+
+    </section>
+    <script>
+ 
+document.getElementById("first_name").addEventListener("change",function(e){
+             let fname= document.getElementById("first_name").value.trim();
+             
+             const namePattern = /^[a-zA-Z\xC0-\uFFFF\s.'-]+$/u;
+             if(fname==""){
+                alert("enter the name ")
+             }
+             else if((fname.length<3) || (fname.length>20) ){
+
+             
+                alert(" Name length between 3 to 20  ")
+             }
+             else if(!(namePattern.test(fname))){
+             alert(" enter alphabet value only  ")
+                
+             }
+             else{
+                alert("successfully")
+             }
+            });
+
+            /* email  validation */
+document.getElementById("email").addEventListener("change",function(e){
+
+    let error_mess="";
+           let email= document.getElementById("email").value.trim();
+            let email_pat= /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+             if(email==""){
+               error_mess="enter the correct email "
+             }
+             else if(!(email_pat.test(email))){
+             error_mess=" enter the correct email "
+                
+             }
+
+             if(error_mess!=""){
+                
+                    let label=document.createElement("label");
+                    label.setAttribute("id","error_label");
+                    label.style.color="red";
+                    label.innerText=error_mess;
+                    document.getElementById("email").insertAdjacentElement("afterend",label);
+                }
+            else{
+             let error_label=document.getElementById("error_label");
+                if(error_label){
+                     error_label.remove();
+                }
+
+            }
+         });
+            /* mobile number validation */
+document.getElementById("mobile_number").addEventListener("change",function(e){
+
+             let mnumber= document.getElementById("mobile_number").value.trim();
+             if(mnumber==""){
+                alert("enter the name ")
+             }
+             else if(!(mnumber.length==10) ){
+
+             
+                alert("Enter 10 degite mobile number ")
+             }
+             else{
+             alert("successfully")
+             }
+            
+            });
+
+
+    </script>
+    
+</body>
+</html>

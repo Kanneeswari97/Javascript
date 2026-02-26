@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="view port" content="width=device-width,initial-scale=1.0">
+        <title>Tech Fest Registration</title>
+    </head>
+
+<style>
+    body{
+        margin:0;
+        font-family:Arial, sans-serif;
+    }
+    nav{
+        background-color:rgb(21, 71, 75);
+        padding: 15px;
+    }
+    nav ul{
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+    nav ul li{
+        display: inline-block;
+        margin: 0 15px;
+    }
+    nav ul li a{
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+        padding: 8px 15px;
+    }
+    nav ul li a:hover{
+        background-color: rgb(89, 71, 226);
+        border-radius: 5px;
+    }
+    .hero{
+        height:500px;
+        background-image: url("C:/Users/ADMI/Pictures/Saved Pictures/welcome2.jpg");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        color: white;
+    }
+    .hero h1{
+        font-size: 38px;
+    }
+    .hero p{
+        font-size: 18px;
+    }
+    /*--EVENT Features--*/
+    .features{
+        display: flex;
+        justify-content: space-around;
+        padding: 40px;
+    }
+    .features-box{
+        width: 30%;
+        border: 2px solid #aba5a5dd;
+        padding: 20px;
+        margin: 10px;
+        text-align: center;
+        box-shadow: 0 5px 10px rgba(0,0,0,0,2);
+        border-radius: 20px;
+        background-color: #ebe8e8;
+
+
+    }
+    .gallery{
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap:15px;
+        padding: 30px;
+
+    }
+    .gallery img{
+        width:100%;
+        height: 200px;
+        object-fit: cover;
+        opacity: 0.9;
+
+    }
+    table{
+        width: 90%;
+        margin: 50px;
+        border-collapse:collapse ;
+    }
+    th,td{
+        border:1px solid #2d2d2d;
+        padding: 12px;
+        text-align: center;
+    }
+    th{
+        background-color: #333e50;
+        color: white;
+
+    }
+    tr:hover{
+        background-color: #f2f2f2;
+    }
+    /*--button--*/
+    .Register-btn{
+        display: block;
+        margin: 30px auto;
+        padding: 15px 30px;
+        background-color: #1e90ff;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-size: 18px;
+        cursor:poiter;
+        animation: pulse 2s infinite;
+        
+    }
+    .Register-btn:hover {
+    background-color: #0a1f44;
+    transform: scale(1.1);
+}
+/*--button animation--*/
+@keyframes pluse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+/* -- FOOTER -- */
+footer {
+    background-color: #0a1f44;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+/* -- HELP BUTTON -- */
+.help-button{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: orange;
+    color: black;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+}
+/*--Media query--*/
+@media (max-width: 768px) {
+
+    nav ul li {
+        display: block;
+        margin: 10px 0;
+    }
+
+    .features {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .feature-box {
+        width: 90%;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">Register</a></li>
+            <li><a href="#">contact</a></li>
+        </ul>
+    </nav>
+    <!--HERO SECTION-->
+    <div class="hero">
+        <div>
+            <h1>College Tech Fest 2026</h1>
+            <p>Innovate.Code.Create.Complete</p>
+        </div>
+    </div>
+    <!--FEATURES-->
+    <section class="features">
+        <div class="features-box">
+            <h2>Coding Contest</h2>
+            <p>Show your problem solving skills.</p>
+            </div>
+
+            <div class="features-box">
+            <h2>Robotics Show</h2>
+            <p>Experience live robot demos.</p>
+            </div>
+
+            <div class="features-box">
+            <h2>AI Workshop</h2>
+            <p>Learn AI from industry experts.</p>
+            </div>
+        
+    </section>
+    <!--IMAGES-->
+    <section class="gallery">
+    <img src="C:/Users/ADMI/Pictures/Saved Pictures/img1.jpg">
+    <img src="C:/Users/ADMI/Pictures/Saved Pictures/img3.jpg">
+    <img src="C:/Users/ADMI/Pictures/Saved Pictures/img4.jpg">
+    <img src="C:/Users/ADMI/Pictures/Saved Pictures/img5.jpg">
+    <img src="C:/Users/ADMI/Pictures/Saved Pictures/img6.jpg">
+    <img src="C:/Users/ADMI/Pictures/Saved Pictures/img7.jpg">
+    </section>
+    <!--table-->
+    <table>
+        <tr>
+            <th>Event</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Venue</th>
+        </tr>
+        <tr>
+            <td>Coding Contest</td>
+            <td>10 march</td>
+            <td>10AM</td>
+            <td>Lab1</td>
+        </tr>
+        <tr>
+            <td>Robotics Show</td>
+            <td>11march</td>
+            <td>12pm</td>
+            <td>Auditorium</td>
+        </tr>
+        <tr>
+            <td>AI Workshop</td>
+            <td>12march</td>
+            <td>2pm</td>
+            <td>Seminar Hall</td>
+        </tr>
+    </table>
+    <!--Resister button-->
+    <button class="Register-btn">Resister Now</button>
+    <!--Footer-->
+    <footer>
+        <p>contact:techfest@gmail.com|phone:987654321</p>
+    </footer>
+    <!--help btn-->
+    <div class="help-button">Help</div>
+    
+</body>
+</html>

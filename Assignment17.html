@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+            let c=10;
+         let d=10;
+        function add(c,d){
+            return c+d;
+        }
+        
+        console.log(add(c,d));
+
+         let a=10;
+         let b=10;
+        function add(a=5,b=20){
+            return a+b;
+        }
+        
+        console.log(add(a)); 
+        console.log(add()); 
+        console.log(add(a,b)); 
+
+        let basic_pay=20000;
+        let hra = 5000;
+        let tra_allow= 2000;
+        let net_sal=0;
+        let da;
+
+        function payroll(basic_pay,hra=0,tra_allow=0,da=1){
+           return net_sal= (basic_pay+hra+tra_allow)+(basic_pay/da);
+        }
+        
+       console.log(payroll(basic_pay,hra,tra_allow));
+       console.log(payroll(basic_pay)); s
+
+    </script>
+</body>
+</html>
